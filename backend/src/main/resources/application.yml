@@ -22,6 +22,9 @@ spring:
 app:
   cors:
     allowed-origin: ${FRONTEND_ORIGIN:http://localhost:4200}
+  admin:
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
 management:
   endpoints:
     web:
