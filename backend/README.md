@@ -21,7 +21,7 @@ Set these backend environment variables:
 - `ADMIN_PASSWORD`
 - `FRONTEND_ORIGIN`: exact deployed Angular origin (default `http://localhost:4200`)
 
-Hibernate creates/updates the `bookings` table from the `Booking` entity when the backend starts. No database password or service-role key belongs in Angular or GitHub. Keep secrets in local environment variables or the hosting provider's secret manager.
+Flyway runs `V1__create_bookings_table.sql` on startup to create the `bookings` table. Hibernate validates the mapped schema (`ddl-auto: validate`) so schema drift is surfaced instead of silently changing production tables. No database password or service-role key belongs in Angular or GitHub. Keep secrets in local environment variables or the hosting provider's secret manager.
 
 ## Run locally
 
