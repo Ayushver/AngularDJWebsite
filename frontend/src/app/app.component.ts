@@ -7,10 +7,25 @@ import { ReleasesSectionComponent } from './features/releases/releases-section.c
 import { ShowsSectionComponent } from './features/shows/shows-section.component';
 import { RidersSectionComponent } from './features/riders/riders-section.component';
 import { BookingSectionComponent } from './features/booking/booking-section.component';
+import { AdminPageComponent } from './features/admin/admin-page.component';
 
-@Component({ selector: 'app-root', standalone: true, imports: [HeroSectionComponent, AboutSectionComponent, AchievementsSectionComponent, MixerSectionComponent, ReleasesSectionComponent, ShowsSectionComponent, RidersSectionComponent, BookingSectionComponent], templateUrl: './app.component.html' })
+@Component({
+  selector: 'app-root', standalone: true,
+  imports: [HeroSectionComponent, AboutSectionComponent, AchievementsSectionComponent, MixerSectionComponent, ReleasesSectionComponent, ShowsSectionComponent, RidersSectionComponent, BookingSectionComponent, AdminPageComponent],
+  templateUrl: './app.component.html'
+})
 export class AppComponent implements AfterViewInit, OnDestroy {
- private legacyScript?: HTMLScriptElement;
- ngAfterViewInit(): void { this.legacyScript=document.createElement('script'); this.legacyScript.src='assets/legacy-site.js'; this.legacyScript.defer=true; document.body.appendChild(this.legacyScript); document.documentElement.setAttribute('data-palette','p2'); }
- ngOnDestroy(): void { this.legacyScript?.remove(); }
+  readonly isAdmin = window.location.pathname.startsWith('/admin');
+  private legacyScript?: HTMLScriptElement;
+
+  ngAfterViewInit(): void {
+    if (this.isAdmin) return;
+    this.legacyScript = document.createElement('script');
+    this.legacyScript.src = 'assets/legacy-site.js';
+    this.legacyScript.defer = true;
+    document.body.appendChild(this.legacyScript);
+    document.documentElement.setAttribute('data-palette', 'p2');
+  }
+
+  ngOnDestroy(): void { this.legacyScript?.remove(); }
 }
