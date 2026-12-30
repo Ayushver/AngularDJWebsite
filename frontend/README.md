@@ -1,11 +1,6 @@
 # DJ RINK Angular Frontend
 
-## Structure
-
-- `src/app/app.component.*`: root layout and composition.
-- `src/app/features/`: standalone components for hero, about, achievements, mixer, releases, shows, riders and booking.
-- `src/assets/legacy-site.js`: existing interactions retained during this migration.
-- `src/styles.scss`: shared global styles.
+Angular 19 frontend with booking submission and a lightweight admin bookings page.
 
 ## Run
 
@@ -16,6 +11,12 @@ npm start
 
 Open http://localhost:4200.
 
-## Migration note
+## Booking
 
-Page sections are now separate standalone Angular components. Existing global CSS and legacy interaction script are preserved to keep the current design and interactions stable. Booking is still a frontend-only inquiry form; backend integration is a later phase.
+The public booking form posts to `http://localhost:8080/api/bookings`. Start the Spring Boot backend and configure its Supabase PostgreSQL environment variables before submitting a real inquiry.
+
+## Admin
+
+Open http://localhost:4200/admin. Sign in using the backend's `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables. The admin page calls the protected `GET /api/admin/bookings` endpoint. Do not expose the admin credentials in frontend code.
+
+For a deployed setup, update the API base URL in `src/app/services/booking-api.service.ts` and `src/app/features/admin/admin-page.component.ts`, configure the backend CORS origin, and use HTTPS.
