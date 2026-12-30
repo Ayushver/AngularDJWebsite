@@ -7,8 +7,14 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    @Value("${app.cors.allowed-origin:http://localhost:4200}") private String allowedOrigin;
-    @Override public void addCorsMappings(CorsRegistry registry){
-        registry.addMapping("/api/**").allowedOrigins(allowedOrigin).allowedMethods("POST","OPTIONS").allowedHeaders("*");
+    @Value("${app.cors.allowed-origin:http://localhost:4200}")
+    private String allowedOrigin;
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins(allowedOrigin)
+                .allowedMethods("GET", "POST", "OPTIONS")
+                .allowedHeaders("Authorization", "Content-Type");
     }
 }
