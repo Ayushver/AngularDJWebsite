@@ -1,26 +1,27 @@
 # DJ RINK Backend
 
-Spring Boot 3.4.4 / Java 21 REST API using Supabase PostgreSQL.
+Spring Boot 3.4.4 / Java 21 booking API.
 
-## Implemented API
+## APIs
 
-- `POST /api/bookings` — validates and saves a public booking inquiry.
-- `GET /actuator/health` — service health check.
+- `POST /api/bookings` — public booking inquiry endpoint. Validates input and saves it to the `bookings` table.
+- `GET /api/admin/bookings` — protected endpoint used by the admin panel.
+- `GET /actuator/health` — health check.
 
-No public endpoint is provided to list, view, edit or delete bookings. Those operations belong in a separately authenticated admin API in the next phase.
+The admin API uses HTTP Basic authentication. Configure `ADMIN_USERNAME` and a strong `ADMIN_PASSWORD` (at least 12 characters) on the backend host. Do not put these credentials in Angular source code or commit them to GitHub. Use HTTPS when deployed.
 
-## Supabase configuration
+## Supabase PostgreSQL
 
-1. Create a Supabase project.
-2. Open Project Settings → Database and choose a PostgreSQL connection string. Prefer the Supabase connection pooler for server deployments where direct IPv6 access is unavailable.
-3. Set the following environment variables on the machine or hosting service:
-   - `SUPABASE_DB_URL` — JDBC PostgreSQL URL, for example `jdbc:postgresql://HOST:5432/postgres?sslmode=require`
-   - `SUPABASE_DB_USERNAME`
-   - `SUPABASE_DB_PASSWORD`
-   - `FRONTEND_ORIGIN` — deployed frontend origin; defaults to `http://localhost:4200`
-4. Never put database credentials or a Supabase service-role key in Angular or commit them to GitHub.
+Set these backend environment variables:
 
-Hibernate currently uses `ddl-auto: update` for local development. Before production deployment, use reviewed Flyway migrations and change this to `validate`.
+- `SUPABASE_DB_URL`: JDBC URL, e.g. `jdbc:postgresql://YOUR_DB_HOST:5432/postgres?sslmode=require`
+- `SUPABASE_DB_USERNAME`
+- `SUPABASE_DB_PASSWORD`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `FRONTEND_ORIGIN`: exact deployed Angular origin (default `http://localhost:4200`)
+
+Hibernate creates/updates the `bookings` table from the `Booking` entity when the backend starts. No database password or service-role key belongs in Angular or GitHub. Keep secrets in local environment variables or the hosting provider's secret manager.
 
 ## Run locally
 
@@ -31,9 +32,9 @@ cd backend
 mvn spring-boot:run
 ```
 
-The app starts on port 8080. Database environment variables must be set first.
+The backend listens on port 8080. Set the required database and admin environment variables first.
 
-## Example request
+## Test booking request
 
 ```http
 POST http://localhost:8080/api/bookings
