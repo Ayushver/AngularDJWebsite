@@ -2,21 +2,53 @@
   <app-admin-page></app-admin-page>
 } @else {
   <a href="#main-content" class="skip-link">Skip to content</a>
-  <div class="stage-bg" aria-hidden="true"><div class="stage-beam stage-beam--a"></div><div class="stage-beam stage-beam--b"></div><div class="stage-bg__grid"></div><div class="stage-bg__grain"></div></div>
-  <header class="site-header"><div class="container site-header__inner">
-    <a href="#hero" class="brand" aria-label="DJ RINK Home"><span class="brand__mark" aria-hidden="true">★</span><span class="brand__word">DJ RINK</span></a>
-    <nav class="nav-desktop" aria-label="Primary navigation"><a href="#about" class="nav-link">About</a><a href="#mixer" class="nav-link">Mixer</a><a href="#releases" class="nav-link">Releases</a><a href="#shows" class="nav-link">Shows</a><a href="#riders" class="nav-link">Riders</a><a href="#booking" class="nav-link">Booking</a></nav>
-    <div class="nav-actions"><a href="#mixer" class="nav-audio-pill" id="nav-audio-pill"><span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="nav-audio-label">Decks Ready</span></a><a href="#booking" class="btn btn--primary btn--sm nav-book-desktop">Book Artist</a><button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button></div>
-  </div></header>
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer__links"><a href="#about" class="mobile-drawer__link">About <span>02</span></a><a href="#mixer" class="mobile-drawer__link">Mixer <span>03</span></a><a href="#releases" class="mobile-drawer__link">Releases <span>04</span></a><a href="#shows" class="mobile-drawer__link">Shows <span>05</span></a><a href="#riders" class="mobile-drawer__link">Riders <span>06</span></a><a href="#booking" class="mobile-drawer__link">Booking <span>07</span></a></div><div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;"><a href="#mixer" class="btn btn--ghost" style="flex:1">Explore Mixer</a><a href="#booking" class="btn btn--primary" style="flex:1">Book DJ RINK</a></div></div>
-  <main id="main-content"><app-hero-section></app-hero-section><app-about-section></app-about-section><app-achievements-section></app-achievements-section><app-mixer-section></app-mixer-section><app-releases-section></app-releases-section><app-shows-section></app-shows-section><app-riders-section></app-riders-section><app-booking-section></app-booking-section></main>
-  <footer class="site-footer"><div class="footer-social">
-    <a href="https://www.instagram.com/djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on Instagram">Instagram</a>
-    <a href="https://www.youtube.com/@djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on YouTube">YouTube</a>
-    <a href="https://www.facebook.com/DjRinkIndia/" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on Facebook">Facebook</a>
-    <a href="https://x.com/djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on X">X</a>
-    <a href="https://www.linkedin.com/in/djrinkindia/" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on LinkedIn">LinkedIn</a>
-  </div></footer>
-  <div class="swatch-dock" id="swatch-dock" role="radiogroup" aria-label="Visual palette selector"><button type="button" class="swatch-btn" data-set-palette="p1" role="radio" aria-checked="true" aria-pressed="true" aria-label="Option 1"></button><button type="button" class="swatch-btn" data-set-palette="p2" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 2"></button><button type="button" class="swatch-btn" data-set-palette="p3" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 3"></button><button type="button" class="swatch-btn" data-set-palette="p4" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 4"></button></div>
+
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-beam stage-beam--a"></div>
+    <div class="stage-beam stage-beam--b"></div>
+    <div class="stage-bg__grid"></div>
+    <div class="stage-bg__grain"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand" aria-label="DJ RINK Home">
+        <span class="brand__mark" aria-hidden="true">★</span>
+        <span class="brand__word">DJ RINK</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a><a href="#mixer" class="nav-link">Mixer</a><a href="#releases" class="nav-link">Releases</a><a href="#shows" class="nav-link">Shows</a><a href="#riders" class="nav-link">Riders</a><a href="#booking" class="nav-link">Booking</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#mixer" class="nav-audio-pill" id="nav-audio-pill"><span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="nav-audio-label">Decks Ready</span></a>
+        <a href="#booking" class="btn btn--primary btn--sm nav-book-desktop">Book Artist</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__links">
+      <a href="#about" class="mobile-drawer__link">About <span>02</span></a><a href="#mixer" class="mobile-drawer__link">Mixer <span>03</span></a><a href="#releases" class="mobile-drawer__link">Releases <span>04</span></a><a href="#shows" class="mobile-drawer__link">Shows <span>05</span></a><a href="#riders" class="mobile-drawer__link">Riders <span>06</span></a><a href="#booking" class="mobile-drawer__link">Booking <span>07</span></a>
+    </div>
+    <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;"><a href="#mixer" class="btn btn--ghost" style="flex:1">Explore Mixer</a><a href="#booking" class="btn btn--primary" style="flex:1">Book DJ RINK</a></div>
+  </div>
+
+  <main id="main-content">
+    <app-hero-section></app-hero-section><app-about-section></app-about-section><app-achievements-section></app-achievements-section><app-mixer-section></app-mixer-section><app-releases-section></app-releases-section><app-shows-section></app-shows-section><app-riders-section></app-riders-section><app-booking-section></app-booking-section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-social">
+      <a href="https://www.instagram.com/djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/@djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on YouTube"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm5 4v6l5-3Z"/></svg></a>
+      <a href="https://www.facebook.com/DjRinkIndia/" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h3l.5-4H14V8c0-1.1.4-2 2-2h1.7V2.3C17 2.2 16 2 14.9 2 12 2 10 3.8 10 7v3H7v4h3v8z"/></svg></a>
+      <a href="https://x.com/djrinkindia" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on X"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 3h5l4.3 6L17.5 3H20l-6.5 7.6L21 21h-5l-4.7-6.5L5.5 21H3l7.1-8.2zm3.5 1.7 10.3 14.6h1.7L8.2 4.7z"/></svg></a>
+      <a href="https://www.linkedin.com/in/djrinkindia/" target="_blank" rel="noopener noreferrer" aria-label="DJ RINK on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 9h3.5v12H4zM5.75 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.7c.7-1.2 2-2 3.7-2 3 0 4 2 4 5V21h-3.5v-6.5c0-1.6-.3-2.8-1.9-2.8-1.7 0-2.1 1.3-2.1 2.9V21H10z"/></svg></a>
+    </div>
+  </footer>
+  <div class="swatch-dock" id="swatch-dock" role="radiogroup" aria-label="Visual palette selector">
+    <button type="button" class="swatch-btn" data-set-palette="p1" role="radio" aria-checked="true" aria-pressed="true" aria-label="Option 1"></button><button type="button" class="swatch-btn" data-set-palette="p2" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 2"></button><button type="button" class="swatch-btn" data-set-palette="p3" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 3"></button><button type="button" class="swatch-btn" data-set-palette="p4" role="radio" aria-checked="false" aria-pressed="false" aria-label="Option 4"></button>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 }
