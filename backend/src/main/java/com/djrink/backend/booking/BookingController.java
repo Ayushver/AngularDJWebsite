@@ -3,18 +3,21 @@ package com.djrink.backend.booking;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/bookings")
 public class BookingController {
-    private final BookingRepository repository;
-    public BookingController(BookingRepository repository){this.repository=repository;}
+    private final BookingService bookingService;
 
+    public BookingController(BookingService bookingService) {
+        this.bookingService = bookingService;
+    }
+
+    // Public endpoint: accepts an inquiry from the website.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String,Object> create(@Valid @RequestBody BookingRequest request){
-        Booking booking = repository.save(new Booking(request.name().trim(),request.venue().trim(),request.city().trim(),request.date(),request.eventType(),request.setLength(),request.budget(),request.phone().trim(),request.notes()));
-        return Map.of("message","Booking inquiry received","id",booking.getId(),"status",booking.getStatus());
+    public BookingResponse createBooking(@Valid @RequestBody BookingRequest request) {
+        Booking savedBooking = bookingService.createBooking(request);
+        return BookingResponse.from(savedBooking);
     }
 }

@@ -1,25 +1,44 @@
 # DJ RINK Backend
 
-Spring Boot 3.4 / Java 21 REST API backed by Supabase PostgreSQL.
+Spring Boot 3.4.4 / Java 21 REST API using Supabase PostgreSQL.
 
-## API
+## Implemented API
 
-- `POST /api/bookings` — create a booking inquiry. Returns HTTP 201 and a booking ID.
-- `GET /actuator/health` — health check.
+- `POST /api/bookings` — validates and saves a public booking inquiry.
+- `GET /actuator/health` — service health check.
 
-The public API intentionally does not expose a bookings-list endpoint. A future authenticated admin API should be added separately with role-based authorization.
+No public endpoint is provided to list, view, edit or delete bookings. Those operations belong in a separately authenticated admin API in the next phase.
 
-## Supabase setup
+## Supabase configuration
 
 1. Create a Supabase project.
-2. Open Project Settings → Database and copy the connection details.
-3. Set `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME`, and `SUPABASE_DB_PASSWORD` as environment variables.
-4. Use the Supabase pooler connection if the deployment host requires it; keep SSL enabled.
-5. Start the app with `mvn spring-boot:run`.
+2. Open Project Settings → Database and choose a PostgreSQL connection string. Prefer the Supabase connection pooler for server deployments where direct IPv6 access is unavailable.
+3. Set the following environment variables on the machine or hosting service:
+   - `SUPABASE_DB_URL` — JDBC PostgreSQL URL, for example `jdbc:postgresql://HOST:5432/postgres?sslmode=require`
+   - `SUPABASE_DB_USERNAME`
+   - `SUPABASE_DB_PASSWORD`
+   - `FRONTEND_ORIGIN` — deployed frontend origin; defaults to `http://localhost:4200`
+4. Never put database credentials or a Supabase service-role key in Angular or commit them to GitHub.
 
-Hibernate creates/updates the `bookings` table on startup. For production, replace `ddl-auto: update` with versioned Flyway migrations before deployment.
+Hibernate currently uses `ddl-auto: update` for local development. Before production deployment, use reviewed Flyway migrations and change this to `validate`.
+
+## Run locally
+
+Requires Java 21 and Maven:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+The app starts on port 8080. Database environment variables must be set first.
 
 ## Example request
+
+```http
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+```
 
 ```json
 {
@@ -29,10 +48,10 @@ Hibernate creates/updates the `bookings` table on startup. For production, repla
   "date": "2027-01-20",
   "eventType": "Club Night",
   "setLength": "90 min",
-  "budget": "",
+  "budget": "Discuss",
   "phone": "+91 9876543210",
   "notes": "Please share availability."
 }
 ```
 
-Do not put Supabase database passwords or service-role keys in Angular. Only the backend connects to PostgreSQL.
+A successful request returns HTTP 201 with the booking ID and `PENDING` status.
